@@ -1,0 +1,189 @@
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--radius-md);
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+  animation: slideInRight 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.task-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.task-item.hovered {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.task-item.completed {
+  border-left-color: var(--completed);
+  opacity: 0.9;
+}
+
+.task-item.pending {
+  border-left-color: var(--pending);
+}
+
+.task-item.cancelled {
+  border-left-color: var(--cancelled);
+  opacity: 0.8;
+}
+
+.task-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  flex: 1;
+}
+
+.task-status-indicator {
+  padding-top: 4px;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.status-dot.completed {
+  background: var(--completed);
+  box-shadow: 0 0 10px var(--completed);
+}
+
+.status-dot.pending {
+  background: var(--pending);
+  box-shadow: 0 0 10px var(--pending);
+}
+
+.status-dot.cancelled {
+  background: var(--cancelled);
+  box-shadow: 0 0 10px var(--cancelled);
+}
+
+.task-main {
+  flex: 1;
+}
+
+.task-text {
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.task-time {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.task-status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.task-status-badge.completed {
+  background: rgba(76, 175, 80, 0.2);
+  color: var(--completed);
+}
+
+.task-status-badge.pending {
+  background: rgba(255, 152, 0, 0.2);
+  color: var(--pending);
+}
+
+.task-status-badge.cancelled {
+  background: rgba(244, 67, 54, 0.2);
+  color: var(--cancelled);
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+}
+
+.task-item.hovered .task-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.action-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+}
+
+.complete-btn:hover,
+.complete-btn.active {
+  background: rgba(76, 175, 80, 0.3);
+  color: var(--completed);
+}
+
+.pending-btn:hover,
+.pending-btn.active {
+  background: rgba(255, 152, 0, 0.3);
+  color: var(--pending);
+}
+
+.cancel-btn:hover,
+.cancel-btn.active {
+  background: rgba(244, 67, 54, 0.3);
+  color: var(--cancelled);
+}
+
+.delete-btn:hover {
+  background: rgba(255, 0, 0, 0.3);
+  color: #ff4444;
+}
+
+.delete-btn.confirm {
+  background: rgba(255, 0, 0, 0.5);
+  color: white;
+  animation: pulse 1s infinite;
+}
